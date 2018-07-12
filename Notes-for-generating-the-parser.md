@@ -18,3 +18,14 @@
 * The rfc5545.abnf did not contained some of the functions that it uses, so we need to generate parsers for other RFC descriptions which has those functions
 
 * Create .hrl files for the parsers and include the functions they need from the others, [like you can see here](https://github.com/tortelio/eics/tree/parser/include)
+
+* The last problem is that the parser does not recognize UTF8 characters in order to solve this only two modification is needed:
+
+In rfc3629.erl modify function UTF8-tail/0 (line 97) function to allow chars up to 400:
+```erlang
+fun ([C | Tl]) when (C >= 128) and (C =< 400) ->
+```
+In rfc5545.erl modify function NON-US-ASCII/0 (line 433) function to check UTF8-tail
+```erlang
+'__alt'(['UTF8-2'(), 'UTF8-3'(), 'UTF8-tail'()]).
+```
