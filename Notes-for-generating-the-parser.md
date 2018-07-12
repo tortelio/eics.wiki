@@ -9,7 +9,7 @@
 
 * Every RFC description has an ABNF file which contains only the rules specified in the RFC
 
-* Use [this generator](https://github.com/tortelio/abnfc) to create our parser for the ICS files, this can create an erlang parser for any ABNF
+* Use [this generator](https://github.com/tortelio/abnfc) to create our parser for the ICS files, this can create an erlang parser for any ABNF, by running the abnfc:file/1 function on the ABNF file
 
 ### 3. Modifications
 
