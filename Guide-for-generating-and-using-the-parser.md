@@ -11,6 +11,7 @@
 
 * Use [this generator](https://github.com/tortelio/abnfc) to create the parser for the ICS files,
 this can create an erlang parser for any ABNF, by running the `abnfc:file/1` function on the ABNF file
+or using the `abnfc` escript located in the `priv/` folder
 
 ### 3. Modifications
 
@@ -49,6 +50,8 @@ DESCRIPTION:This is a lo
  ng description
   that exists on a long line.
 ```
-However the parser can not process these folded line, it can only handle a full line of ICS data, so first we have to unfold these lines, then call the `rffc5545:decode/2` function on each line with `'contentline'` as the first argument, and the line as the second
+However the parser can not process these folded line, it can only handle a full line of ICS data, so first we have to unfold these lines, then call the `rfc5545:decode/2` function on each line with `'contentline'` as the first argument, and the line as the second
+
+**Note:** Every line has to have a "\r\n" at the end when using `'contentline'`
 
 * After this we get a list of lists, in which each list is a line from the ICS file
