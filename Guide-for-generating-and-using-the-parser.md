@@ -50,7 +50,7 @@ DESCRIPTION:This is a lo
  ng description
   that exists on a long line.
 ```
-However the parser can not process these folded line, it can only handle a full line of ICS data, so first we have to unfold these lines, then call the `rfc5545:decode/2` function on each line with `'contentline'` as the first argument, and the line as the second
+However the parser can not process these folded lines, it can only handle a full line of ICS data, so first we have to unfold these lines, then call the `rfc5545:decode/2` function on each line with `'contentline'` as the first argument, and the line as the second
 
 **Note:** Every line has to have a "\r\n" at the end when using `'contentline'`
 
