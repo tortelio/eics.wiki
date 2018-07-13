@@ -39,9 +39,10 @@ In rfc5545.erl modify function `NON-US-ASCII/0` (in line 433) to check `UTF8-tai
 
 * One important part of the RFC5545 description is this
 ```
-Lines of text SHOULD NOT be longer than 75 octets, excluding the line break. Long content lines SHOULD be split into
-a multiple line representations using a line "folding" technique. That is, a long line can be split between any two
-characters by inserting a CRLF immediately followed by a single linear white-space character (i.e.,SPACE or HTAB).
+Lines of text SHOULD NOT be longer than 75 octets, excluding the line break.
+Long content lines SHOULD be split into a multiple line representations using a line "folding" technique.
+That is, a long line can be split between any two characters by inserting a CRLF immediately
+followed by a single linear white-space character (i.e.,SPACE or HTAB).
 example:
 DESCRIPTION:This is a lo
  ng description
