@@ -1,5 +1,5 @@
 ```erlang
--ifndef(VEICS_HRL).
+-ifndef(EICS_HRL).
 -define(EICS_HRL, true).
 
 -type todo() :: #{
