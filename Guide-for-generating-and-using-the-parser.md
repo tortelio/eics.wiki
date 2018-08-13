@@ -50,8 +50,10 @@ DESCRIPTION:This is a lo
  ng description
   that exists on a long line.
 ```
-However the parser can not process these folded lines, it can only handle a full line of ICS data, so first we have to unfold these lines, then call the `rfc5545:decode/2` function on each line with `'contentline'` as the first argument, and the line as the second
+However the parser can not process these folded lines, it can only handle a full line of ICS data, so first we have to unfold these lines with the `unfold/1` function.
 
-**Note:** Every line has to have a "\r\n" at the end when using `'contentline'`
+## 5. Parsing an ICS file
 
-* After this we get a list of lists, in which each list is a line from the ICS file
+Each line is a component of the ICS. To parse a line we need to create an atom from the component name (it's the second element of the tuple which is returned by calling `rfc5545:decode/2` with 'component'), then call `rfc5545:decode/2` with that atom as the first argument. After this you get a parsed line in a list of lists.
+
+**Note:** Every line has to have a "\r\n" at the end when using `rfc5545:decode/2`
